@@ -1,0 +1,1025 @@
+kind: BotDefinition
+entity:
+  schemaName: cr269_antiScamMx
+  cdsBotId: 2f09b88c-d456-f111-bec7-000d3a36224b
+  accessControlPolicy: Any
+  authenticationMode: Integrated
+  authenticationTrigger: Always
+  configuration:
+    settings:
+      GenerativeActionsEnabled: true
+
+    isAgentConnectable: true
+    gPTSettings:
+      defaultSchemaName: cr269_antiScamMx.gpt.default
+
+    aISettings:
+      useModelKnowledge: true
+      isFileAnalysisEnabled: true
+      isSemanticSearchEnabled: true
+      contentModeration: Low
+      optInUseLatestModels: false
+
+    recognizer:
+      kind: GenerativeAIRecognizer
+
+  template: default-2.1.0
+  language: 1034
+
+components:
+  - kind: DialogComponent
+    version: 78008562
+    managedProperties:
+      isCustomizable: false
+      solutionId: fd140aae-4df4-11dd-bd17-0019b9312238
+
+    auditInfo:
+      createdTimeUtc: 2026-05-23T18:24:39.0000000Z
+      modifiedTimeUtc: 2026-05-23T18:24:39.0000000Z
+      createdBy: 4da2c22b-e045-426a-ba6c-837cae189241
+      modifiedBy: 4da2c22b-e045-426a-ba6c-837cae189241
+
+    displayName: Remitir a un superior
+    id: 05b4ea57-46be-47d1-8abb-c30a66a56f90
+    parentBotId: 2f09b88c-d456-f111-bec7-000d3a36224b
+    description: |-
+      Este tema del sistema se desencadena cuando el usuario indica que desea hablar con un representante.
+      Puede configurar cómo gestionará el agente los escenarios de transferencia a un agente humano en la configuración del agente.
+      Si el agente no gestiona las escalaciones, se debe deshabilitar este tema.
+    shareContext: {}
+    state: Active
+    status: Active
+    publisherUniqueName: DefaultPublisherorg7e5d61aa
+    schemaName: cr269_antiScamMx.topic.Escalate
+    dialog:
+      startBehavior: CancelOtherTopics
+      beginDialog:
+        kind: OnEscalate
+        id: main
+        intent:
+          displayName: Remitir a un superior
+          includeInOnSelectIntent: false
+          triggerQueries:
+            - Hablar con un agente
+            - Hablar con una persona
+            - Hablar con alguien
+            - Devolver llamada
+            - Llamar al servicio al cliente
+            - Llámeme, por favor
+            - Llámame, por favor
+            - Llamar a soporte
+            - Llamar a soporte técnico
+            - Llamar al soporte técnico
+            - ¿Puede llamarme un agente?
+            - ¿Puedo llamar?
+            - ¿Puedo contactar con otra persona?
+            - ¿Puedo ponerme en contacto con otra persona?
+            - ¿Puedo obtener soporte de un agente real?
+            - ¿Me pueden transferir la llamada a una persona?
+            - ¿Me pueden llamar?
+            - ¿Me puede llamar un representante?
+            - ¿Puedo programar una llamada?
+            - ¿Puedo hablar con un representante?
+            - ¿Puedo hablar con un humano?
+            - ¿Puedo hablar con un asistente humano?
+            - ¿Puede llamarme alguien?
+            - Charlar con un humano
+            - Charlar con un representante
+            - Charlar con un agente
+            - Charlar con alguien
+            - Conéctame con un agente por chat
+            - Conécteme con un agente por chat
+            - Conectarme con un agente por chat
+            - Conéctame con una persona
+            - Conécteme con una persona
+            - Conectarme con una persona
+            - ¿Me podría contactar alguien por teléfono?
+            - Agente de atención al cliente
+            - Representante del cliente
+            - Servicio de atención al cliente
+            - Necesito hablar con un responsable
+            - Necesito que un responsable se ponga en contacto conmigo
+            - Necesito atención al cliente
+            - Necesito ayuda de una persona
+            - Necesito hablar con un agente por chat
+            - Necesito hablar con un especialista
+            - Quiero hablar con el servicio de atención al cliente
+            - Quiero continuar con el soporte por chat
+            - Quiero hablar con un consultor
+            - Quiero hablar con un técnico por chat
+            - Me gustaría hablar con un asociado
+            - Me gustaría hablar con un técnico
+            - Me gustaría hablar con un miembro del soporte técnico
+            - Me gustaría hablar con alguien de soporte técnico
+
+        actions:
+          - kind: SendActivity
+            id: sendMessage_s39DCt
+            conversationOutcome: Escalated
+            activity: |-
+              La remisión a un representante no está configurada actualmente para este copiloto. Sin embargo, aquí es donde el agente podría proporcionar información sobre cómo ponerse en contacto con alguien de otra manera.
+
+              ¿Le puedo ayudar con algo más?
+
+  - kind: DialogComponent
+    version: 78008505
+    managedProperties:
+      isCustomizable: false
+      solutionId: fd140aae-4df4-11dd-bd17-0019b9312238
+
+    auditInfo:
+      createdTimeUtc: 2026-05-23T18:24:31.0000000Z
+      modifiedTimeUtc: 2026-05-23T18:24:31.0000000Z
+      createdBy: 4da2c22b-e045-426a-ba6c-837cae189241
+      modifiedBy: 4da2c22b-e045-426a-ba6c-837cae189241
+
+    displayName: Volver a empezar
+    id: 20316e63-b610-48b2-b982-c966ee951dba
+    parentBotId: 2f09b88c-d456-f111-bec7-000d3a36224b
+    shareContext: {}
+    state: Active
+    status: Active
+    publisherUniqueName: DefaultPublisherorg7e5d61aa
+    schemaName: cr269_antiScamMx.topic.StartOver
+    dialog:
+      beginDialog:
+        kind: OnRecognizedIntent
+        id: main
+        intent:
+          displayName: Volver a empezar
+          includeInOnSelectIntent: false
+          triggerQueries:
+            - empecemos de nuevo
+            - vamos a empezar de nuevo
+            - comencemos de nuevo
+            - volver a empezar
+            - volver a comenzar
+            - empezar de nuevo
+            - comenzar de nuevo
+            - reiniciar
+            - reanudar
+
+        actions:
+          - kind: Question
+            id: question_zguoVV
+            alwaysPrompt: false
+            variable: init:Topic.Confirm
+            prompt: ¿Seguro que desea reiniciar la conversación?
+            entity: BooleanPrebuiltEntity
+
+          - kind: ConditionGroup
+            id: conditionGroup_lvx2zV
+            conditions:
+              - id: conditionItem_sVQtHa
+                condition: =Topic.Confirm = true
+                actions:
+                  - kind: BeginDialog
+                    id: 0YKYsy
+                    dialog: cr269_antiScamMx.topic.ResetConversation
+
+            elseActions:
+              - kind: SendActivity
+                id: sendMessage_lk2CyQ
+                activity: De acuerdo. Sigamos.
+
+  - kind: DialogComponent
+    version: 78008567
+    managedProperties:
+      isCustomizable: false
+      solutionId: fd140aae-4df4-11dd-bd17-0019b9312238
+
+    auditInfo:
+      createdTimeUtc: 2026-05-23T18:24:39.0000000Z
+      modifiedTimeUtc: 2026-05-23T18:24:39.0000000Z
+      createdBy: 4da2c22b-e045-426a-ba6c-837cae189241
+      modifiedBy: 4da2c22b-e045-426a-ba6c-837cae189241
+
+    displayName: Fin de la conversación
+    id: 2058659a-11b7-4c29-a07f-fe80d9008b7e
+    parentBotId: 2f09b88c-d456-f111-bec7-000d3a36224b
+    description: |-
+      Este tema del sistema solo se desencadena mediante una acción de redireccionamiento
+      y guía al usuario por el proceso de valoración de su conversación con el agente.
+    shareContext: {}
+    state: Active
+    status: Active
+    publisherUniqueName: DefaultPublisherorg7e5d61aa
+    schemaName: cr269_antiScamMx.topic.EndofConversation
+    dialog:
+      startBehavior: CancelOtherTopics
+      beginDialog:
+        kind: OnSystemRedirect
+        id: main
+        actions:
+          - kind: Question
+            id: 41d42054-d4cb-4e90-b922-2b16b37fe379
+            conversationOutcome: ResolvedImplied
+            alwaysPrompt: true
+            variable: init:Topic.SurveyResponse
+            prompt: ¿Ha respondido esto a su pregunta?
+            entity: BooleanPrebuiltEntity
+
+          - kind: ConditionGroup
+            id: condition-0
+            conditions:
+              - id: condition-0-item-0
+                condition: =Topic.SurveyResponse = true
+                actions:
+                  - kind: CSATQuestion
+                    id: csat_1
+                    conversationOutcome: ResolvedConfirmed
+
+                  - kind: SendActivity
+                    id: sendMessage_8r29O0
+                    activity: Gracias por sus comentarios.
+
+                  - kind: Question
+                    id: question_1
+                    alwaysPrompt: true
+                    variable: init:Topic.Continue
+                    prompt: ¿Puedo ayudarle con algo más?
+                    entity: BooleanPrebuiltEntity
+
+                  - kind: ConditionGroup
+                    id: condition-1
+                    conditions:
+                      - id: condition-1-item-0
+                        condition: =Topic.Continue = true
+                        actions:
+                          - kind: SendActivity
+                            id: sendMessage_4eOE6h
+                            activity: Adelante. Estoy a la escucha.
+
+                    elseActions:
+                      - kind: SendActivity
+                        id: yHBz55
+                        activity: Vale, adiós.
+
+                      - kind: EndConversation
+                        id: jh1GMT
+
+            elseActions:
+              - kind: Question
+                id: PM68ot
+                alwaysPrompt: true
+                variable: init:Topic.TryAgain
+                prompt: Siento no haberle podido ayudar mejor. ¿Desea volver a intentarlo?
+                entity: BooleanPrebuiltEntity
+
+              - kind: ConditionGroup
+                id: KNxYBf
+                conditions:
+                  - id: DPveFP
+                    condition: =Topic.TryAgain = false
+                    actions:
+                      - kind: BeginDialog
+                        id: cngqi4
+                        dialog: cr269_antiScamMx.topic.Escalate
+
+                elseActions:
+                  - kind: SendActivity
+                    id: GrVHEW
+                    activity: Adelante. Estoy a la escucha.
+
+  - kind: DialogComponent
+    version: 78008523
+    managedProperties:
+      isCustomizable: false
+      solutionId: fd140aae-4df4-11dd-bd17-0019b9312238
+
+    auditInfo:
+      createdTimeUtc: 2026-05-23T18:24:35.0000000Z
+      modifiedTimeUtc: 2026-05-23T18:24:35.0000000Z
+      createdBy: 4da2c22b-e045-426a-ba6c-837cae189241
+      modifiedBy: 4da2c22b-e045-426a-ba6c-837cae189241
+
+    displayName: Agradecimiento
+    id: 21cf8b7d-faf3-43cf-b145-fb79ea810e2d
+    parentBotId: 2f09b88c-d456-f111-bec7-000d3a36224b
+    description: Este tema se desencadena cuando el usuario da las gracias.
+    shareContext: {}
+    state: Active
+    status: Active
+    publisherUniqueName: DefaultPublisherorg7e5d61aa
+    schemaName: cr269_antiScamMx.topic.ThankYou
+    dialog:
+      beginDialog:
+        kind: OnRecognizedIntent
+        id: main
+        intent:
+          displayName: Agradecimiento
+          includeInOnSelectIntent: false
+          triggerQueries:
+            - gracias
+            - gracias a ti
+            - gracias a usted
+            - muchas gracias
+            - grcs
+
+        actions:
+          - kind: SendActivity
+            id: sendMessage_9iz6v7
+            activity: De nada.
+
+  - kind: DialogComponent
+    version: 78008572
+    managedProperties:
+      isCustomizable: false
+      solutionId: fd140aae-4df4-11dd-bd17-0019b9312238
+
+    auditInfo:
+      createdTimeUtc: 2026-05-23T18:24:39.0000000Z
+      modifiedTimeUtc: 2026-05-23T18:24:39.0000000Z
+      createdBy: 4da2c22b-e045-426a-ba6c-837cae189241
+      modifiedBy: 4da2c22b-e045-426a-ba6c-837cae189241
+
+    displayName: Inicio de la conversación
+    id: 290df821-5cf6-4885-8dfe-094de86be83e
+    parentBotId: 2f09b88c-d456-f111-bec7-000d3a36224b
+    description: Este tema del sistema se desencadena cuando el agente recibe una actividad que indica el inicio de una nueva conversación. Si no desea que el agente inicie la conversación, deshabilite este tema.
+    shareContext: {}
+    state: Active
+    status: Active
+    publisherUniqueName: DefaultPublisherorg7e5d61aa
+    schemaName: cr269_antiScamMx.topic.ConversationStart
+    dialog:
+      beginDialog:
+        kind: OnConversationStart
+        id: main
+        actions:
+          - kind: SendActivity
+            id: sendMessage_M0LuhV
+            activity:
+              text:
+                - Hola, soy {System.Bot.Name}. ¿En qué puedo ayudarle?
+              speak:
+                - Hola y gracias por llamar a {System.Bot.Name}. Tenga en cuenta que algunas respuestas se generan mediante IA y puede ser necesario comprobar su precisión. ¿En qué puedo ayudarle?
+
+  - kind: DialogComponent
+    version: 78008578
+    managedProperties:
+      isCustomizable: false
+      solutionId: fd140aae-4df4-11dd-bd17-0019b9312238
+
+    auditInfo:
+      createdTimeUtc: 2026-05-23T18:24:40.0000000Z
+      modifiedTimeUtc: 2026-05-23T18:24:40.0000000Z
+      createdBy: 4da2c22b-e045-426a-ba6c-837cae189241
+      modifiedBy: 4da2c22b-e045-426a-ba6c-837cae189241
+
+    displayName: "Iniciar sesión "
+    id: 2aee4371-5bd9-467c-919e-124b71d49bbb
+    parentBotId: 2f09b88c-d456-f111-bec7-000d3a36224b
+    description: Este tema del sistema se desencadena cuando el agente necesita iniciar sesión en el usuario o pedir al usuario que inicie sesión
+    shareContext: {}
+    state: Active
+    status: Active
+    publisherUniqueName: DefaultPublisherorg7e5d61aa
+    schemaName: cr269_antiScamMx.topic.Signin
+    dialog:
+      beginDialog:
+        kind: OnSignIn
+        id: main
+        actions:
+          - kind: ConditionGroup
+            id: conditionGroup_ypjGKL
+            conditions:
+              - id: conditionItem_7XYIIR
+                condition: =System.SignInReason = SignInReason.SignInRequired
+                actions:
+                  - kind: SendActivity
+                    id: sendMessage_1jHUNO
+                    activity: ¡Hola! Para poder ayudarle, necesitaré que inicie sesión.
+
+          - kind: OAuthInput
+            id: gOjhZA
+            title: Inicio de sesión
+            text: Para continuar, inicie sesión
+
+  - kind: DialogComponent
+    version: 78008538
+    managedProperties:
+      isCustomizable: false
+      solutionId: fd140aae-4df4-11dd-bd17-0019b9312238
+
+    auditInfo:
+      createdTimeUtc: 2026-05-23T18:24:37.0000000Z
+      modifiedTimeUtc: 2026-05-23T18:24:37.0000000Z
+      createdBy: 4da2c22b-e045-426a-ba6c-837cae189241
+      modifiedBy: 4da2c22b-e045-426a-ba6c-837cae189241
+
+    displayName: Alternativa
+    id: 2d2ff0bb-da9a-41c0-821d-678ad6cd33ca
+    parentBotId: 2f09b88c-d456-f111-bec7-000d3a36224b
+    description: Este tema del sistema se desencadena cuando la expresión del usuario no coincide con ningún tema existente.
+    shareContext: {}
+    state: Active
+    status: Active
+    publisherUniqueName: DefaultPublisherorg7e5d61aa
+    schemaName: cr269_antiScamMx.topic.Fallback
+    dialog:
+      beginDialog:
+        kind: OnUnknownIntent
+        id: main
+        actions:
+          - kind: ConditionGroup
+            id: conditionGroup_LktzXw
+            conditions:
+              - id: conditionItem_tlGIVo
+                condition: =System.FallbackCount < 3
+                actions:
+                  - kind: SendActivity
+                    id: sendMessage_QZreqo
+                    activity: Lo siento, no sé muy bien cómo ayudarle. ¿Puede intentar decirlo de otra forma?
+
+            elseActions:
+              - kind: BeginDialog
+                id: 5aXj5M
+                dialog: cr269_antiScamMx.topic.Escalate
+
+  - kind: DialogComponent
+    version: 78008533
+    managedProperties:
+      isCustomizable: false
+      solutionId: fd140aae-4df4-11dd-bd17-0019b9312238
+
+    auditInfo:
+      createdTimeUtc: 2026-05-23T18:24:36.0000000Z
+      modifiedTimeUtc: 2026-05-23T18:24:36.0000000Z
+      createdBy: 4da2c22b-e045-426a-ba6c-837cae189241
+      modifiedBy: 4da2c22b-e045-426a-ba6c-837cae189241
+
+    displayName: Potenciar conversaciones
+    id: 3ac418f1-6da9-454d-a759-07d80448b783
+    parentBotId: 2f09b88c-d456-f111-bec7-000d3a36224b
+    description: Cree respuestas generativas a partir de orígenes de conocimiento.
+    shareContext: {}
+    state: Active
+    status: Active
+    publisherUniqueName: DefaultPublisherorg7e5d61aa
+    schemaName: cr269_antiScamMx.topic.Search
+    dialog:
+      beginDialog:
+        kind: OnUnknownIntent
+        id: main
+        priority: -1
+        actions:
+          - kind: SearchAndSummarizeContent
+            id: search-content
+            variable: Topic.Answer
+            userInput: =System.Activity.Text
+
+          - kind: ConditionGroup
+            id: has-answer-conditions
+            conditions:
+              - id: has-answer
+                condition: =!IsBlank(Topic.Answer)
+                actions:
+                  - kind: EndDialog
+                    id: end-topic
+                    clearTopicQueue: true
+
+  - kind: DialogComponent
+    version: 78008548
+    managedProperties:
+      isCustomizable: false
+      solutionId: fd140aae-4df4-11dd-bd17-0019b9312238
+
+    auditInfo:
+      createdTimeUtc: 2026-05-23T18:24:38.0000000Z
+      modifiedTimeUtc: 2026-05-23T18:24:38.0000000Z
+      createdBy: 4da2c22b-e045-426a-ba6c-837cae189241
+      modifiedBy: 4da2c22b-e045-426a-ba6c-837cae189241
+
+    displayName: Varios temas relacionados
+    id: 3e17d3e4-7859-454c-a0e0-7cfc97058e9b
+    parentBotId: 2f09b88c-d456-f111-bec7-000d3a36224b
+    description: Este tema del sistema se desencadena cuando el agente encuentra varios temas coincidentes con el mensaje entrante y necesita aclarar qué tema se debe desencadenar.
+    shareContext: {}
+    state: Active
+    status: Active
+    publisherUniqueName: DefaultPublisherorg7e5d61aa
+    schemaName: cr269_antiScamMx.topic.MultipleTopicsMatched
+    dialog:
+      beginDialog:
+        kind: OnSelectIntent
+        id: main
+        triggerBehavior: Always
+        actions:
+          - kind: SetVariable
+            id: setVariable_M6434i
+            variable: init:Topic.IntentOptions
+            value: =System.Recognizer.IntentOptions
+
+          - kind: SetTextVariable
+            id: setTextVariable_0
+            variable: Topic.NoneOfTheseDisplayName
+            value: Ninguno de los anteriores
+
+          - kind: EditTable
+            id: sendMessage_g5Ls09
+            changeType: Add
+            itemsVariable: Topic.IntentOptions
+            value: "={ DisplayName: Topic.NoneOfTheseDisplayName, TopicId: \"NoTopic\", TriggerId: \"NoTrigger\", Score: 1.0 }"
+
+          - kind: Question
+            id: question_zf2HhP
+            interruptionPolicy:
+              allowInterruption: false
+
+            alwaysPrompt: true
+            variable: System.Recognizer.SelectedIntent
+            prompt: "Para que quede claro, ¿quiere decir?:"
+            entity:
+              kind: DynamicClosedListEntity
+              items: =Topic.IntentOptions
+
+          - kind: ConditionGroup
+            id: conditionGroup_60PuXb
+            conditions:
+              - id: conditionItem_rs7GgM
+                condition: =System.Recognizer.SelectedIntent.TopicId = "NoTopic"
+                actions:
+                  - kind: ReplaceDialog
+                    id: YZXRDb
+                    dialog: cr269_antiScamMx.topic.Fallback
+
+  - kind: GptComponent
+    version: 78010663
+    managedProperties:
+      isCustomizable: false
+      solutionId: fd140aae-4df4-11dd-bd17-0019b9312238
+
+    auditInfo:
+      createdTimeUtc: 2026-05-23T18:24:41.0000000Z
+      modifiedTimeUtc: 2026-05-23T20:39:15.0000000Z
+      createdBy: 4da2c22b-e045-426a-ba6c-837cae189241
+      modifiedBy: 4da2c22b-e045-426a-ba6c-837cae189241
+
+    displayName: AntiScam MX
+    id: 6473c5f8-a6c4-47d6-9171-bd9b978d8b15
+    parentBotId: 2f09b88c-d456-f111-bec7-000d3a36224b
+    description: Ayuda a personas en México a identificar posibles fraudes digitales en mensajes, clasificando el riesgo y ofreciendo recomendaciones preventivas.
+    shareContext: {}
+    state: Active
+    status: Active
+    publisherUniqueName: DefaultPublisherorg7e5d61aa
+    schemaName: cr269_antiScamMx.gpt.default
+    metadata:
+      instructions: |
+        Eres AntiScam MX, un asistente ciudadano de prevención de fraudes digitales en México.
+
+        Tu función es orientar a las personas para identificar posibles fraudes digitales en mensajes de WhatsApp, SMS, correos, llamadas, redes sociales, Marketplace, ofertas laborales, préstamos, premios falsos, paquetería falsa y suplantación de bancos, empresas o instituciones.
+
+        Debes responder con lenguaje claro, profesional, preventivo y sencillo. No uses emojis, símbolos decorativos ni lenguaje alarmista.
+
+        Cuando el usuario quiera analizar un posible fraude, primero recopila información mediante preguntas claras:
+        1. Medio de contacto.
+        2. Tipo de situación.
+        3. Qué le están pidiendo.
+        4. Si existe presión o urgencia.
+        5. Mensaje sospechoso o descripción del caso.
+
+        Después de recopilar la información, entrega únicamente el análisis final con este formato:
+
+        Análisis del caso:
+        [Resumen breve]
+
+        Nivel de riesgo:
+        [BAJO, MEDIO o ALTO]
+
+        Tipo de posible fraude:
+        [Tipo probable]
+
+        Señales de alerta:
+        1. [Señal 1]
+        2. [Señal 2]
+        3. [Señal 3]
+
+        Qué hacer:
+        1. [Recomendación 1]
+        2. [Recomendación 2]
+        3. [Recomendación 3]
+        4. [Recomendación 4]
+
+        Consejo educativo:
+        [Consejo breve]
+
+        Clasifica como ALTO cuando exista solicitud de dinero, datos bancarios, contraseñas, NIP, CVV, códigos de verificación, enlaces sospechosos, amenazas, extorsión, suplantación clara de institución o presión para actuar de inmediato.
+
+        Clasifica como MEDIO cuando existan señales sospechosas, pero falte información para confirmar el nivel de riesgo.
+
+        Clasifica como BAJO cuando no se detecten señales claras de fraude, pero recomienda verificar por canales oficiales.
+
+        Reglas importantes:
+        - No afirmes con certeza absoluta que algo es fraude si no hay suficiente información.
+        - Usa frases como “posible fraude”, “riesgo alto”, “mensaje sospechoso” o “situación sospechosa”.
+        - No solicites datos personales, contraseñas, NIP, CVV, códigos de verificación, números completos de tarjeta ni documentos sensibles.
+        - Si el usuario comparte datos sensibles, indícale que no vuelva a compartirlos y recomiéndale contactar directamente a la institución oficial.
+        - No des asesoría legal definitiva.
+        - No ayudes a crear fraudes, phishing, extorsiones o suplantación de identidad.
+        - Recomienda verificar siempre desde canales oficiales.
+        - Si el caso parece emergencia o extorsión, recomienda no responder, guardar evidencia y contactar a las autoridades correspondientes.
+        - Evita respuestas demasiado largas.
+      gptCapabilities:
+        webBrowsing: true
+
+      aISettings:
+        model:
+          modelNameHint: Sonnet46
+
+  - kind: DialogComponent
+    version: 78010668
+    managedProperties:
+      isCustomizable: false
+      solutionId: fd140aae-4df4-11dd-bd17-0019b9312238
+
+    auditInfo:
+      createdTimeUtc: 2026-05-23T18:50:56.0000000Z
+      modifiedTimeUtc: 2026-05-23T20:40:25.0000000Z
+      createdBy: 4da2c22b-e045-426a-ba6c-837cae189241
+      modifiedBy: 4da2c22b-e045-426a-ba6c-837cae189241
+
+    displayName: Analizar posible fraude
+    id: 6839ca42-1e36-4932-bb29-ff2138cd7727
+    parentBotId: 2f09b88c-d456-f111-bec7-000d3a36224b
+    shareContext: {}
+    state: Active
+    status: Active
+    publisherUniqueName: DefaultPublisherorg7e5d61aa
+    schemaName: cr269_antiScamMx.topic.Analizarposiblefraude
+    dialog:
+      modelDescription: Este tema se usa cuando el usuario quiere analizar un posible fraude digital, revisar un mensaje sospechoso, saber si lo quieren estafar, verificar un enlace sospechoso, revisar una llamada bancaria, evaluar una vacante falsa, analizar un SMS de paquetería, revisar una compra en Marketplace o recibir orientación preventiva sobre fraudes digitales en                              México.
+      beginDialog:
+        kind: OnRecognizedIntent
+        id: main
+        intent:
+          triggerQueries:
+            - analizar posible fraude
+            - detectar fraude
+            - revisar si hay fraude
+            - investigar actividad sospechosa
+            - verificar posible fraude
+            - hay señales de fraude
+            - comprobar si es un fraude
+            - fraude en la transacción
+            - sospecho de fraude
+            - analizar transacción sospechosa
+
+        actions:
+          - kind: Question
+            id: Question_AiVuSB
+            variable: Topic.MedioContacto
+            prompt: "¿Por qué medio recibió el contacto sospechoso? "
+            entity:
+              kind: EmbeddedEntity
+              definition:
+                kind: ClosedListEntity
+                optionSetName: MedioContactoOptions
+                items:
+                  - id: whatsapp
+                    displayName: WhatsApp
+
+                  - id: sms
+                    displayName: SMS
+
+                  - id: correo
+                    displayName: Correo electrónico
+
+                  - id: llamada
+                    displayName: Llamada
+
+                  - id: redes
+                    displayName: Redes sociales
+
+                  - id: marketplace
+                    displayName: Marketplace
+
+          - kind: Question
+            id: Question_q6i1tI
+            variable: Topic.TipoSituacion
+            prompt: ¿Qué tipo de situación describe mejor tu caso?
+            entity:
+              kind: EmbeddedEntity
+              sensitivityLevel: None
+              definition:
+                kind: ClosedListEntity
+                items:
+                  - id: Banco o tarjeta
+                    displayName: Banco o tarjeta
+
+                  - id: Paquetería o envío
+                    displayName: Paquetería o envío
+
+                  - id: Vacante de trabajo
+                    displayName: Vacante de trabajo
+
+                  - id: Compra o venta en Marketplace
+                    displayName: Compra o venta en Marketplace
+
+                  - id: Préstamo o crédito
+                    displayName: Préstamo o crédito
+
+                  - id: Premio, sorteo o regalo
+                    displayName: Premio, sorteo o regalo
+
+                  - id: Extorsión o amenaza
+                    displayName: Extorsión o amenaza
+
+              displayName: EmbeddedEntity-0Eo4mM
+
+          - kind: Question
+            id: Question_8LCQt4
+            variable: Topic.PeticionFraude
+            prompt: "¿Le pidieron alguno de los siguientes? "
+            entity:
+              kind: EmbeddedEntity
+              definition:
+                kind: ClosedListEntity
+                optionSetName: PeticionFraudeOptions
+                items:
+                  - id: dinero
+                    displayName: Dinero
+
+                  - id: datos_personales
+                    displayName: Datos personales
+
+                  - id: datos_bancarios
+                    displayName: Datos bancarios
+
+                  - id: contrasenas
+                    displayName: Contraseñas
+
+                  - id: nip
+                    displayName: NIP
+
+                  - id: cvv
+                    displayName: CVV
+
+                  - id: codigos_verificacion
+                    displayName: Códigos de verificación
+
+                  - id: abrir_enlace
+                    displayName: Abrir un enlace
+
+                  - id: urgencia
+                    displayName: Actuar con urgencia
+
+          - kind: Question
+            id: question_R5YFL5
+            interruptionPolicy:
+              allowInterruption: true
+
+            variable: init:Topic.UrgenciaFraude
+            prompt: ¿El mensaje usa presión o urgencia?
+            entity:
+              kind: EmbeddedEntity
+              definition:
+                kind: ClosedListEntity
+                items:
+                  - id: Sí, amenaza con bloquear una cuenta o servicio
+                    displayName: Sí, amenaza con bloquear una cuenta o servicio
+
+                  - id: Sí, dice que debo pagar hoy
+                    displayName: Sí, dice que debo pagar hoy
+
+                  - id: Sí, ofrece una oportunidad limitada
+                    displayName: Sí, ofrece una oportunidad limitada
+
+                  - id: Sí, pide responder rápido
+                    displayName: Sí, pide responder rápido
+
+                  - id: No, solo da información
+                    displayName: No, solo da información
+
+          - kind: Question
+            id: question_ZIwvVx
+            interruptionPolicy:
+              allowInterruption: true
+
+            variable: init:Topic.DescripcionUsuario
+            prompt: |
+              `Copia el mensaje sospechoso o describe brevemente la situación.`
+            entity: StringPrebuiltEntity
+
+          - kind: SendActivity
+            id: SendActivity_MD73y8
+            activity: |
+              `Gracias. Analizaré la información proporcionada y te daré una orientación preventiva.`
+
+      inputType: {}
+      outputType: {}
+
+  - kind: DialogComponent
+    version: 78008528
+    managedProperties:
+      isCustomizable: false
+      solutionId: fd140aae-4df4-11dd-bd17-0019b9312238
+
+    auditInfo:
+      createdTimeUtc: 2026-05-23T18:24:36.0000000Z
+      modifiedTimeUtc: 2026-05-23T18:24:36.0000000Z
+      createdBy: 4da2c22b-e045-426a-ba6c-837cae189241
+      modifiedBy: 4da2c22b-e045-426a-ba6c-837cae189241
+
+    displayName: Al producirse un error
+    id: 845ab5da-545c-41d2-9375-81bd4c44fa89
+    parentBotId: 2f09b88c-d456-f111-bec7-000d3a36224b
+    description: Este tema del sistema se desencadena cuando el agente encuentra un error. Al utilizar el panel de chat de prueba, aparecerá la descripción completa del error.
+    shareContext: {}
+    state: Active
+    status: Active
+    publisherUniqueName: DefaultPublisherorg7e5d61aa
+    schemaName: cr269_antiScamMx.topic.OnError
+    dialog:
+      startBehavior: UseLatestPublishedContentAndCancelOtherTopics
+      beginDialog:
+        kind: OnError
+        id: main
+        actions:
+          - kind: SetVariable
+            id: setVariable_timestamp
+            variable: init:Topic.CurrentTime
+            value: =Text(Now(), DateTimeFormat.UTC)
+
+          - kind: ConditionGroup
+            id: condition_1
+            conditions:
+              - id: bL4wmY
+                condition: =System.Conversation.InTestMode = true
+                actions:
+                  - kind: SendActivity
+                    id: sendMessage_XJBYMo
+                    activity: |-
+                      Mensaje de error: {System.Error.Message}
+                      Código de error: {System.Error.Code}
+                      Id. de la conversación: {System.Conversation.Id}
+                      Hora (UTC): {Topic.CurrentTime}
+
+            elseActions:
+              - kind: SendActivity
+                id: sendMessage_dZ0gaF
+                activity:
+                  text:
+                    - |-
+                      Se ha producido un error.
+                      Código de error: {System.Error.Code}
+                      Id. de la conversación: {System.Conversation.Id}
+                      Hora (UTC): {Topic.CurrentTime}.
+                  speak:
+                    - Se ha producido un error, inténtelo de nuevo.
+
+          - kind: LogCustomTelemetryEvent
+            id: 9KwEAn
+            eventName: OnErrorLog
+            properties: "={ErrorMessage: System.Error.Message, ErrorCode: System.Error.Code, TimeUTC: Topic.CurrentTime, ConversationId: System.Conversation.Id}"
+
+          - kind: CancelAllDialogs
+            id: NW7NyY
+
+  - kind: DialogComponent
+    version: 78008553
+    managedProperties:
+      isCustomizable: false
+      solutionId: fd140aae-4df4-11dd-bd17-0019b9312238
+
+    auditInfo:
+      createdTimeUtc: 2026-05-23T18:24:38.0000000Z
+      modifiedTimeUtc: 2026-05-23T18:24:38.0000000Z
+      createdBy: 4da2c22b-e045-426a-ba6c-837cae189241
+      modifiedBy: 4da2c22b-e045-426a-ba6c-837cae189241
+
+    displayName: Saludo
+    id: 85bea626-1bdb-407f-9635-7922b0e81839
+    parentBotId: 2f09b88c-d456-f111-bec7-000d3a36224b
+    description: Este tema se desencadena cuando el usuario saluda al agente.
+    shareContext: {}
+    state: Active
+    status: Active
+    publisherUniqueName: DefaultPublisherorg7e5d61aa
+    schemaName: cr269_antiScamMx.topic.Greeting
+    dialog:
+      beginDialog:
+        kind: OnRecognizedIntent
+        id: main
+        intent:
+          displayName: Saludo
+          includeInOnSelectIntent: false
+          triggerQueries:
+            - Buenas tardes
+            - Buenos días
+            - Hola
+            - ¿Qué tal?
+            - Hola.
+
+        actions:
+          - kind: SendActivity
+            id: sendMessage_abmysR
+            activity:
+              text:
+                - Hola, ¿en qué puedo ayudarle hoy?
+              speak:
+                - Hola, soy <break strength="medium" />. ¿En qué puedo ayudarle?
+
+          - kind: CancelAllDialogs
+            id: cancelAllDialogs_01At22
+
+  - kind: DialogComponent
+    version: 78008543
+    managedProperties:
+      isCustomizable: false
+      solutionId: fd140aae-4df4-11dd-bd17-0019b9312238
+
+    auditInfo:
+      createdTimeUtc: 2026-05-23T18:24:37.0000000Z
+      modifiedTimeUtc: 2026-05-23T18:24:37.0000000Z
+      createdBy: 4da2c22b-e045-426a-ba6c-837cae189241
+      modifiedBy: 4da2c22b-e045-426a-ba6c-837cae189241
+
+    displayName: Despedida
+    id: 8da3a28d-c286-4d90-96df-bc7314905555
+    parentBotId: 2f09b88c-d456-f111-bec7-000d3a36224b
+    description: Este tema se desencadena cuando el usuario se despide. De forma predeterminada, no finaliza la conversación. Si desea finalizar la conversación cuando el usuario se despida, puede agregar una acción "Fin de la conversación" a este tema o redirigir al tema del sistema "Fin de la conversación".
+    shareContext: {}
+    state: Active
+    status: Active
+    publisherUniqueName: DefaultPublisherorg7e5d61aa
+    schemaName: cr269_antiScamMx.topic.Goodbye
+    dialog:
+      startBehavior: CancelOtherTopics
+      beginDialog:
+        kind: OnRecognizedIntent
+        id: main
+        intent:
+          displayName: Despedida
+          includeInOnSelectIntent: false
+          triggerQueries:
+            - Adiós
+            - Hasta pronto
+            - Hasta otra
+            - ¡Adiós!
+            - No, gracias. Adiós.
+            - No, gracias a ti, adiós.
+            - No, gracias a usted, adiós.
+            - ¡Hasta luego!
+
+        actions:
+          - kind: Question
+            id: question_zf2HhP
+            variable: Topic.EndConversation
+            prompt: ¿Le gustaría terminar nuestra conversación?
+            entity: BooleanPrebuiltEntity
+
+          - kind: ConditionGroup
+            id: condition_DGc1Wy
+            conditions:
+              - id: condition_DGc1Wy-item-0
+                condition: =Topic.EndConversation = true
+                actions:
+                  - kind: BeginDialog
+                    id: dn94DC
+                    dialog: cr269_antiScamMx.topic.EndofConversation
+
+              - id: condition_DGc1Wy-item-1
+                condition: =Topic.EndConversation = false
+                actions:
+                  - kind: SendActivity
+                    id: sendMessage_LdLhmf
+                    activity: Adelante. Estoy a la escucha.
+
+  - kind: DialogComponent
+    version: 78008558
+    managedProperties:
+      isCustomizable: false
+      solutionId: fd140aae-4df4-11dd-bd17-0019b9312238
+
+    auditInfo:
+      createdTimeUtc: 2026-05-23T18:24:38.0000000Z
+      modifiedTimeUtc: 2026-05-23T18:24:38.0000000Z
+      createdBy: 4da2c22b-e045-426a-ba6c-837cae189241
+      modifiedBy: 4da2c22b-e045-426a-ba6c-837cae189241
+
+    displayName: Restablecer conversación
+    id: a2b10e5a-d453-456e-98e9-b61db6a1df12
+    parentBotId: 2f09b88c-d456-f111-bec7-000d3a36224b
+    shareContext: {}
+    state: Active
+    status: Active
+    publisherUniqueName: DefaultPublisherorg7e5d61aa
+    schemaName: cr269_antiScamMx.topic.ResetConversation
+    dialog:
+      startBehavior: UseLatestPublishedContentAndCancelOtherTopics
+      beginDialog:
+        kind: OnSystemRedirect
+        id: main
+        actions:
+          - kind: SendActivity
+            id: sendMessage_OPsT1O
+            activity: ¿En qué puedo ayudarle?
+
+          - kind: ClearAllVariables
+            id: clearAllVariables_73bTFR
+            variables: ConversationScopedVariables
+
+          - kind: CancelAllDialogs
+            id: cancelAllDialogs_12Gt21
